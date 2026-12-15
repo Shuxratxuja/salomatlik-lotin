@@ -1,0 +1,6 @@
+{
+  "name": "lotin-tili-test",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}

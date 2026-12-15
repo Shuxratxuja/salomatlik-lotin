@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotin tili testi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical exam sheet
+   IDEA: printed answer sheet with bubble marks
+   PICTURE: the live question card itself
+   COLOUR+TYPE: white / deep teal, coral for wrong, green for right; Onest
+   LAYOUT: one centred column, score ring on results */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#0d1415);--card:light-dark(#fff,#152022);--ink:light-dark(#0f1c1e,#e8f0f0);--mute:light-dark(#5b6b6d,#98a9ab);--line:light-dark(#d9e2e3,#2a393b);--teal:light-dark(#0f5257,#5cc2c6);--tealbg:light-dark(#e3f0f0,#183336);--ok:light-dark(#1d7a46,#4fd18b);--okbg:light-dark(#e4f5ea,#16301f);--no:light-dark(#c2410c,#ff8a5c);--nobg:light-dark(#fdeee6,#3a2017)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) 16px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+button,input{font:inherit}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--teal);color:light-dark(#fff,#0d1415);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Lotin tili testi</h1>
+<p class="sub">60 ta savol. Har 10 tadan alohida yoki boshidan ketma-ket qo'shib ishlashingiz mumkin. Savollar va javoblar tartibi har safar aralashadi.</p>
+
+<style>
+.start label{display:block;font-weight:600;margin-bottom:8px}
+.start input{width:100%;min-height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:16px}
+.start .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.start small{color:var(--mute)}
+.mode{display:flex;gap:6px;margin:4px 0 12px;padding:4px;background:var(--tealbg);border-radius:12px;width:max-content;max-width:100%}
+.mode button{min-height:40px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.mode button.on{background:var(--card);color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:20px}
+.chips button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
+.chips button.on{border-color:var(--teal);background:var(--teal);color:light-dark(#fff,#0d1415)}
+.chips button:focus-visible,.mode button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+<section id="start" class="card start">
+  <label for="nm">Ismingiz</label>
+  <input id="nm" maxlength="30" placeholder="Masalan: Shuxrat" autocomplete="name">
+  <label>Qaysi savollar?</label>
+  <div class="mode" id="md"><button data-m="b" class="on">Har 10 tadan</button><button data-m="c">Ketma-ket qo'shib</button></div>
+  <div class="chips" id="ch"></div>
+  <div class="row"><button class="btn" id="go">Testni boshlash</button><small id="gi"></small></div>
+  <p style="margin:14px 0 0;font-size:13px;color:var(--mute)">Javoblaringiz test egasiga (admin) ko'rinadi.</p>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;color:var(--mute);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.q{font-size:clamp(18px,2.6vw,21px);font-weight:700;line-height:1.35;margin:0 0 18px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--teal);background:var(--tealbg)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:14px;color:var(--mute)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin:16px 0 0;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb strong{display:block}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+</style>
+<section id="quiz" class="card hide">
+  <div class="top"><span id="cnt"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <p class="q" id="qt"></p>
+  <div class="opts" id="op"></div>
+  <div id="fb"></div>
+  <div class="nav"><button class="btn" id="nx" disabled>Keyingi</button></div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring strong{font-size:34px;font-weight:800}
+.ring span{font-size:13px;color:var(--mute)}
+.res h2{margin:0 0 6px;font-size:24px;line-height:1.15}
+.res p{margin:0 0 14px;color:var(--mute)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.rev{margin-top:24px}
+.rev h3,.lb h3{font-size:17px;margin:0 0 10px}
+.rv{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.rv p{margin:0 0 4px;font-weight:600}
+.rv .y{color:var(--no)}.rv .c{color:var(--ok)}
+@media(max-width:520px){.res{grid-template-columns:1fr;justify-items:start}}
+</style>
+<section id="end" class="hide">
+  <div class="card">
+    <div class="res">
+      <div class="ring" id="rg"><div><span><strong id="rs"></strong><br><span id="rt">/ 10</span></span></div></div>
+      <div><h2 id="rh"></h2><p id="rp"></p>
+        <div class="acts"><button class="btn" id="cp">Natijani nusxalash</button><button class="btn ghost" id="again">Qayta ishlash</button></div>
+        <p id="cpm" style="margin:10px 0 0;font-size:14px"></p>
+      </div>
+    </div>
+    <div class="rev" id="rev"></div>
+  </div>
+</section>
+
+<style>
+.lb{margin-top:20px}
+.lb ol{list-style:none;margin:0;padding:0}
+.lb li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lb li em{font-style:normal;color:var(--mute);font-size:14px}
+.lb li .s{font-weight:700;white-space:nowrap;text-align:right}
+.lb li.me{color:var(--teal)}
+.lb .note{color:var(--mute);font-size:14px;margin:0}
+</style>
+
+<section class="card lb hide" id="lb">
+  <h3 id="lbh">Do'stlar natijalari</h3>
+  <ol id="lbl"></ol>
+  <p class="note" id="lbn">Yuklanmoqda…</p>
+</section>
+</div>
+
+<script src="./questions.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let set=[],i=0,score=0,wrong=[],name="",mode="b",from=1,to=10;
+try{$("nm").value=localStorage.getItem("lotin_name")||"";mode=localStorage.getItem("lotin_mode")||"b";to=+localStorage.getItem("lotin_to")||10;from=mode==="c"?1:to-9}catch(e){}
+const key=()=>`${from}-${to}`;
+function chips(){
+  [...$("md").children].forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+  let h="";
+  for(let e=10;e<=Q.length;e+=10){const f=mode==="c"?1:e-9;h+=`<button data-t="${e}" class="${e===to?"on":""}">${f}–${e}</button>`}
+  $("ch").innerHTML=h;
+  $("gi").textContent=`${to-from+1} ta savol`;
+  $("lbh").textContent=`Do'stlar natijalari: ${from}–${to}`;
+  if(typeof loadLB==="function")loadLB();
+}
+function pickRange(t){to=t;from=mode==="c"?1:t-9;try{localStorage.setItem("lotin_mode",mode);localStorage.setItem("lotin_to",to)}catch(e){}chips()}
+$("md").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;pickRange(mode==="c"&&to===10?20:to)});
+$("ch").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickRange(+b.dataset.t)});
+
+function start(){
+  name=$("nm").value.trim();
+  if(!name){$("nm").focus();$("nm").placeholder="Avval ismingizni yozing";return}
+  try{localStorage.setItem("lotin_name",name)}catch(e){}
+  const part=[];for(let k=from-1;k<to;k++)part.push({t:Q[k][0],right:Q[k][1][Q[k][2]],opts:mix(Q[k][1]),n:k+1});
+  set=mix(part);
+  i=0;score=0;wrong=[];log=[];runId=Date.now();push(false);
+  $("start").classList.add("hide");$("end").classList.add("hide");$("quiz").classList.remove("hide");
+  show();window.scrollTo({top:0});
+}
+function show(){
+  const q=set[i];
+  $("cnt").textContent=`Savol ${i+1} / ${set.length} · ${from}–${to}`;
+  $("sc").textContent=`To'g'ri: ${score}`;
+  $("pb").style.width=(i/set.length*100)+"%";
+  $("qt").textContent=q.t;
+  $("op").innerHTML=q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b><span>${esc(o)}</span></button>`).join("");
+  $("fb").innerHTML="";
+  $("nx").disabled=true;
+  $("nx").textContent=i===set.length-1?"Natijani ko'rish":"Keyingi";
+}
+$("op").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||b.disabled)return;
+  const q=set[i],pick=q.opts[+b.dataset.k],ok=pick===q.right;
+  [...$("op").children].forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.k]===q.right)x.classList.add("ok")});
+  if(ok)score++;else{b.classList.add("no");wrong.push({t:q.t,y:pick,c:q.right,n:q.n})}
+  log.push({n:q.n,y:pick,ok});push(i===set.length-1);
+  $("sc").textContent=`To'g'ri: ${score}`;
+  $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><strong>${ok?"To'g'ri!":"Noto'g'ri"}</strong>${ok?"":"To'g'ri javob: "+esc(q.right)}</div>`;
+  $("nx").disabled=false;$("nx").focus();
+});
+$("nx").addEventListener("click",()=>{i++;if(i<set.length)show();else finish()});
+$("go").addEventListener("click",start);
+$("nm").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+$("again").addEventListener("click",()=>{$("end").classList.add("hide");$("start").classList.remove("hide");chips();window.scrollTo({top:0})});
+
+function finish(){
+  const n=set.length,pc=Math.round(score/n*100);
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  $("rg").style.setProperty("--p",pc);
+  $("rs").textContent=score;$("rt").textContent="/ "+n;
+  $("rh").textContent=score===n?"Ajoyib, hammasi to'g'ri!":pc>=70?"Yaxshi natija!":"Yana bir bor ko'rib chiqing";
+  $("rp").textContent=`${name}, ${from}–${to} savollardan ${n} tasining ${score} tasiga to'g'ri javob berdingiz (${pc}%).`;
+  $("cpm").textContent="";
+  wrong.sort((a,b)=>a.n-b.n);
+  $("rev").innerHTML=wrong.length?`<h3>Xato javoblar</h3>`+wrong.map(w=>`<div class="rv"><p>${w.n}. ${esc(w.t)}</p><div class="y">Sizning javobingiz: ${esc(w.y)}</div><div class="c">To'g'ri javob: ${esc(w.c)}</div></div>`).join(""):"";
+  save(n);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("cp").addEventListener("click",async()=>{
+  const t=`Lotin tili testi (${from}–${to}): ${name} — ${score}/${set.length}`+(wrong.length?`\nXato savollar: ${wrong.map(w=>w.n).join(", ")}`:"");
+  try{await navigator.clipboard.writeText(t);$("cpm").textContent="Nusxalandi. Do'stlaringizga yuboring."}
+  catch(e){$("cpm").textContent=t}
+});
+
+/* shared results via /api */
+const ID=(()=>{let v="";try{v=localStorage.getItem("lotin_id")||""}catch(e){}if(!/^[A-Za-z0-9-]{8,64}$/.test(v)){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem("lotin_id",v)}catch(e){}}return v})();
+let log=[],runId=0,chain=Promise.resolve(),rows=[],api=true;
+const post=(u,d)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(r=>{if(!r.ok)throw 0;return r.json()});
+function push(done){
+  if(!api)return;
+  const d={id:ID,name,range:key(),total:set.length,i:log.length,score,done,start:runId,a:log.slice()};
+  chain=chain.then(()=>post("/api/progress",d)).then(()=>{if(done)loadLB()}).catch(()=>{if(done)$("lbn").textContent="Natijangizni umumiy ro'yxatga yozib bo'lmadi. Uni nusxalab yuboring."});
+}
+function save(){}
+function drawLB(){
+  $("lb").classList.remove("hide");
+  const r=rows.slice().sort((a,b)=>(b.s/(b.n||1))-(a.s/(a.n||1))||a.at-b.at);
+  $("lbl").innerHTML=r.map((x,j)=>`<li class="${x.id===ID?"me":""}"><em>${j+1}.</em><span>${esc(x.name||"Ishtirokchi")}</span><span class="s">${Number(x.s)||0} / ${Number(x.n)||0}</span></li>`).join("");
+  $("lbn").textContent=r.length?"Har kimning shu bo'limdagi oxirgi urinishi ko'rsatiladi.":"Bu bo'limni hali hech kim ishlamagan. Birinchi bo'ling!";
+}
+let lbReq=0;
+function loadLB(){
+  const k=key(),my=++lbReq;
+  $("lbn").textContent="Yuklanmoqda…";
+  fetch("/api/results?range="+encodeURIComponent(k)).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"");return j}).then(j=>{
+    if(my!==lbReq)return;
+    rows=(j.items||[]).map(x=>({id:String(x.id||""),name:String(x.name||""),s:Number(x.s)||0,n:Number(x.n)||0,at:Number(x.at)||0}));
+    drawLB();
+  }).catch(e=>{if(my===lbReq){$("lb").classList.remove("hide");$("lbl").innerHTML="";$("lbn").textContent="Natijalarni yuklab bo'lmadi. "+(e&&e.message||"")}});
+}
+chips();
+}
+</script>
+</body>
+</html>

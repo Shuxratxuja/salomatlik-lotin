@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — Lotin tili testi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical exam sheet
+   IDEA: printed answer sheet with bubble marks
+   PICTURE: the live question card itself
+   COLOUR+TYPE: white / deep teal, coral for wrong, green for right; Onest
+   LAYOUT: one centred column, score ring on results */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#0d1415);--card:light-dark(#fff,#152022);--ink:light-dark(#0f1c1e,#e8f0f0);--mute:light-dark(#5b6b6d,#98a9ab);--line:light-dark(#d9e2e3,#2a393b);--teal:light-dark(#0f5257,#5cc2c6);--tealbg:light-dark(#e3f0f0,#183336);--ok:light-dark(#1d7a46,#4fd18b);--okbg:light-dark(#e4f5ea,#16301f);--no:light-dark(#c2410c,#ff8a5c);--nobg:light-dark(#fdeee6,#3a2017)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) 16px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+button,input{font:inherit}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--teal);color:light-dark(#fff,#0d1415);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{max-width:860px}
+.login{max-width:380px}
+.login label{display:block;font-weight:600;margin:0 0 6px}
+.login input{width:100%;min-height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:14px}
+.err{color:var(--no);font-size:14px;min-height:1.4em;margin:0 0 8px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:clamp(22px,4vw,30px);line-height:1.1}
+.stat span{color:var(--mute);font-size:13px}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+select{min-height:44px;font:inherit;font-size:16px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.pp{border-top:1px solid var(--line);padding:12px 0}
+.pp summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;cursor:pointer;list-style:none}
+.pp summary::-webkit-details-marker{display:none}
+.nm{font-weight:700}.sc{font-weight:800;text-align:right;white-space:nowrap}
+.meta{color:var(--mute);font-size:13px}.st{font-size:13px;text-align:right;white-space:nowrap}
+.st.live{color:var(--ok)}.st.done{color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25}}
+.pbar{grid-column:1/-1;height:5px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:4px}
+.pbar i{display:block;height:100%;background:var(--teal)}
+.ans{display:grid;gap:6px;margin-top:10px}
+.an{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;font-size:14px;padding:8px 10px;border-radius:10px}
+.an.ok{background:var(--okbg)}.an.no{background:var(--nobg)}
+.an small{display:block;color:var(--mute)}
+.del{margin-top:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--no);background:transparent;color:var(--no);font:inherit;font-size:14px;cursor:pointer}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;color:var(--mute);font-size:13px}
+@media(max-width:520px){.stats{gap:8px}.stat{padding:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Lotin tili testi — admin</h1>
+<p class="sub">Kim ishlayapti, qancha to'g'ri topyapti — har 3 soniyada yangilanadi.</p>
+
+<form class="card login" id="lf">
+  <label for="lg">Login</label><input id="lg" autocomplete="username" required>
+  <label for="pw">Parol</label><input id="pw" type="password" autocomplete="current-password" required>
+  <p class="err" id="le"></p>
+  <button class="btn" id="lb">Kirish</button>
+</form>
+
+<section id="dash" class="hide">
+  <div class="hd"><span id="upd" class="meta"></span><button class="btn ghost" id="out" style="min-height:40px">Chiqish</button></div>
+  <div class="stats"><div class="stat"><b id="s1">0</b><span>hozir ishlayapti</span></div><div class="stat"><b id="s2">0</b><span>jami ishtirokchi</span></div><div class="stat"><b id="s3">–</b><span>o'rtacha to'g'ri</span></div></div>
+  <div class="card">
+    <div class="flt"><select id="af" aria-label="Bo'lim"><option value="">Barcha bo'limlar</option></select><select id="as" aria-label="Holat"><option value="">Hammasi</option><option value="live">Hozir ishlayotganlar</option><option value="done">Tugatganlar</option></select></div>
+    <div id="adl"><p class="meta">Yuklanmoqda…</p></div>
+  </div>
+  <div class="foot"><a href="/" style="color:var(--teal)">Test sahifasi</a><button class="del" id="clr">Barcha ma'lumotlarni o'chirish</button></div>
+</section>
+</div>
+<script src="./questions.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tok="";try{tok=sessionStorage.getItem("adm_tok")||""}catch(e){}
+let live=[],srvNow=Date.now(),timer=null,armed=false;
+const ago=t=>{const s=Math.max(0,(srvNow-t)/1000|0);return s<60?"hozirgina":s<3600?`${s/60|0} daqiqa oldin`:s<86400?`${s/3600|0} soat oldin`:new Date(t).toLocaleDateString()};
+const act=x=>!x.done&&srvNow-x.at<15*60000;
+
+function showDash(on){$("lf").classList.toggle("hide",on);$("dash").classList.toggle("hide",!on);if(on){load();clearInterval(timer);timer=setInterval(load,3000)}else clearInterval(timer)}
+$("lf").addEventListener("submit",async e=>{
+  e.preventDefault();$("le").textContent="";$("lb").disabled=true;
+  try{
+    const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({login:$("lg").value,password:$("pw").value})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||"Xatolik");
+    tok=j.token;try{sessionStorage.setItem("adm_tok",tok)}catch(e){}
+    $("pw").value="";showDash(true);
+  }catch(err){$("le").textContent=err.message}
+  $("lb").disabled=false;
+});
+$("out").addEventListener("click",()=>{tok="";try{sessionStorage.removeItem("adm_tok")}catch(e){}showDash(false)});
+async function load(){
+  try{
+    const r=await fetch("/api/live",{headers:{Authorization:"Bearer "+tok},cache:"no-store"});
+    if(r.status===401){$("out").click();$("le").textContent="Qaytadan kiring";return}
+    const j=await r.json();if(!r.ok)throw new Error(j.error);
+    srvNow=Number(j.now)||Date.now();
+    live=(j.items||[]).map(v=>({id:String(v.id),name:String(v.name||""),range:String(v.range||""),total:Number(v.total)||0,i:Number(v.i)||0,score:Number(v.score)||0,done:!!v.done,at:Number(v.at)||0,a:Array.isArray(v.a)?v.a.map(a=>({n:Number(a.n)||0,y:String(a.y||""),ok:!!a.ok})):[]}));
+    $("upd").textContent="Yangilandi: "+new Date().toLocaleTimeString();
+    redraw();
+  }catch(e){$("upd").textContent="Yuklab bo'lmadi: "+(e.message||"tarmoq xatosi")}
+}
+function redraw(){
+  const open=[...document.querySelectorAll("#adl details[open]")].map(d=>d.dataset.id);
+  draw();
+  document.querySelectorAll("#adl details").forEach(d=>{if(open.includes(d.dataset.id))d.open=true});
+}
+function draw(){
+  const ranges=[...new Set(live.map(x=>x.range))].sort((a,b)=>parseInt(a)-parseInt(b)||parseInt(a.split("-")[1])-parseInt(b.split("-")[1]));
+  const cur=$("af").value;
+  $("af").innerHTML='<option value="">Barcha bo\'limlar</option>'+ranges.map(r=>`<option value="${esc(r)}">${esc(r.replace("-","–"))}</option>`).join("");
+  $("af").value=ranges.includes(cur)?cur:"";
+  const f=$("af").value,st=$("as").value;
+  const r=live.filter(x=>(!f||x.range===f)&&(!st||(st==="live"?act(x):x.done))).sort((a,b)=>b.at-a.at);
+  const ans=r.reduce((s,x)=>s+x.i,0),ok=r.reduce((s,x)=>s+x.score,0);
+  $("s1").textContent=live.filter(act).length;$("s2").textContent=live.length;$("s3").textContent=ans?Math.round(ok/ans*100)+"%":"–";
+  $("adl").innerHTML=r.length?r.map(x=>{
+    const pc=x.total?Math.round(x.i/x.total*100):0,acc=x.i?Math.round(x.score/x.i*100):0;
+    const s=x.done?`<span class="st done">Tugatdi · ${ago(x.at)}</span>`:act(x)?`<span class="st live"><span class="dot"></span>Ishlayapti</span>`:`<span class="st done">To'xtatgan · ${ago(x.at)}</span>`;
+    const list=x.a.slice().reverse().map(a=>`<div class="an ${a.ok?"ok":"no"}"><b>${a.n}.</b><div>${esc(Q[a.n-1]?Q[a.n-1][0]:"")}<small>${a.ok?"✓ To'g'ri":"✗ Noto'g'ri"}: ${esc(a.y)}${a.ok?"":" · To'g'risi: "+esc(Q[a.n-1]?Q[a.n-1][1][Q[a.n-1][2]]:"")}</small></div></div>`).join("");
+    return `<details class="pp" data-id="${esc(x.id)}"><summary><span class="nm">${esc(x.name||"Ishtirokchi")}</span><span class="sc">${x.score} / ${x.i}</span><span class="meta">${esc(x.range.replace("-","–"))} · ${x.i}/${x.total} savol · ${acc}% to'g'ri</span>${s}<span class="pbar"><i style="width:${pc}%"></i></span></summary><div class="ans">${list||'<small class="meta">Hali javob bermagan</small>'}</div><button class="del" data-del="${esc(x.id)}">Shu ishtirokchini o'chirish</button></details>`;
+  }).join(""):'<p class="meta" style="margin:0">Hozircha hech kim yo\'q.</p>';
+}
+$("af").addEventListener("change",draw);$("as").addEventListener("change",draw);
+async function del(q){await fetch("/api/live"+q,{method:"DELETE",headers:{Authorization:"Bearer "+tok}});load()}
+$("adl").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(b.dataset.armed){del("?id="+encodeURIComponent(b.dataset.del))}else{b.dataset.armed=1;b.textContent="Tasdiqlash uchun yana bosing"}});
+$("clr").addEventListener("click",()=>{if(armed){armed=false;del("");$("clr").textContent="Barcha ma'lumotlarni o'chirish"}else{armed=true;$("clr").textContent="Hammasini o'chiradi! Yana bosing";setTimeout(()=>{armed=false;$("clr").textContent="Barcha ma'lumotlarni o'chirish"},4000)}});
+if(tok)showDash(true);
+}
+</script>
+</body>
+</html>
